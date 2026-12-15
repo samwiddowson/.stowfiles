@@ -12,4 +12,4 @@ source ~/.ana_env.sh
 # Rust
 source "$HOME/.cargo/env"
 
-fastfetch
+# fastfetch
