@@ -5,7 +5,6 @@ alias ll="eza --header --icons -l "
 alias llg="eza --header --icons --git -l "
 alias lt="eza --header --icons -lT "
 alias ltg="eza --header --icons --git -lT "
-alias history="history 1"
 alias zz='z -'
 alias cd='z'
-alias hrg='history | rg'
+alias his="history -r 1 | bat -p --pager='less -RX'"
