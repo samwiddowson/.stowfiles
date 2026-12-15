@@ -1,0 +1,82 @@
+# VisiData config, palette matches tmux-constellation.conf.
+#
+# Lives at ~/.visidatarc: on macOS VisiData looks in
+# ~/Library/Application Support/visidata, not ~/.config/visidata.
+#
+# VisiData only understands colour names and 0-255 numbers, and silently
+# ignores "#rrggbb", so hex values go through c() to the nearest xterm-256
+# colour. (VisiData's own css_to_xterm256 maps every dark navy to black.)
+
+
+def c(hexcolor):
+    h = hexcolor.lstrip('#')
+    rgb = [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    levels = [0, 95, 135, 175, 215, 255]
+    palette = {16 + 36 * r + 6 * g + b: (levels[r], levels[g], levels[b])
+               for r in range(6) for g in range(6) for b in range(6)}
+    palette.update({232 + i: (8 + 10 * i,) * 3 for i in range(24)})
+    return str(min(palette, key=lambda n: sum((x - y) ** 2 for x, y in zip(rgb, palette[n]))))
+
+
+BG = c('#0d0e1f')      # deep navy (status bar bg)
+BG_ALT = c('#151726')  # navy (segment fg)
+SLATE = c('#2e344d')   # slate (active window bg)
+MUTED = c('#424c5e')   # grey-blue (battery segment, borders)
+STEEL = c('#76859b')   # steel (time segment)
+AMBER = c('#f3bc70')   # amber (accent, date segment)
+LIGHT = c('#a9b3c1')   # light grey, a step up from steel (menu bar)
+
+# Alert colours (not in the tmux theme): warm reds for errors, teal (the
+# complement of amber) for warnings
+ERROR = c('#ff5f6d')
+ERROR_BG = c('#5f0000')  # dark red; #4a1420 rounds to grey
+WARN = c('#5fd7c4')
+
+# Table body
+options.color_default = f'{STEEL} on {BG}'
+options.color_current_row = f'{AMBER} on {MUTED}'  # @nova-segment-battery-colors
+options.color_current_col = f'bold {AMBER}'
+options.color_current_cell = f'bold {BG} on {AMBER}'
+options.color_selected_row = f'bold {AMBER} on {SLATE}'
+options.color_key_col = AMBER
+options.color_column_sep = MUTED
+options.color_hidden_col = MUTED
+options.color_note_pending = STEEL
+options.color_note_row = AMBER
+options.color_keystrokes = f'bold {AMBER}'
+
+# Column headings: @nova-segment-time-colors (navy on steel)
+options.color_default_hdr = f'bold {BG_ALT} on {STEEL}'
+options.color_bottom_hdr = f'bold {BG_ALT} on {STEEL}'
+options.color_current_hdr = f'bold {BG} on {AMBER}'
+
+# Top menu bar: navy on light grey, lighter than the column headings so the
+# two rows stay distinct; the open menu item is still amber
+options.color_menu = f'{BG} on {LIGHT}'
+options.color_menu_active = f'bold {AMBER} on {BG}'
+options.color_menu_help = f'{BG} on {LIGHT}'
+options.color_top_status = f'{BG} on {LIGHT}'
+
+# Bottom status bar: like the tmux status line
+options.color_active_status = f'{BG} on {AMBER}'
+options.color_inactive_status = f'{STEEL} on {BG_ALT}'
+options.color_status = f'bold {AMBER}'
+options.color_working = AMBER
+
+# Errors and warnings
+options.color_error = f'bold {ERROR} on {ERROR_BG}'
+options.color_warning = f'bold {WARN} on {BG}'
+
+# No startup chatter: no random message of the day (nor fetching one from
+# visidata.org), no fallback sponsor message, no version banner, and nothing
+# on the right of the menu bar
+options.motd_url = ''
+options.disp_menu_fmt = ''
+
+
+@VisiData.api
+def domotd(vd):
+    pass
+
+
+vd.statuses.clear()
