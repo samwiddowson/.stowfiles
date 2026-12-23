@@ -69,3 +69,22 @@ yabai --start-service
 yabai --stop-service
 yabai --restart-service
 ```
+
+## Claude Code
+
+`stow claude` links the always-on instruction files into `~/.claude`:
+
+| Link | Purpose |
+| --- | --- |
+| `~/.claude/CLAUDE.md` | Thin entry file. Imports the rule files below; read at the start of every session. |
+| `~/.claude/rules/` | One file per concern: response shape, verbosity, formatting, uncertainty. |
+| `~/.claude/output-styles/` | Swappable modes: Terse, Explain, Review. Switch with `/output-style`. |
+
+The package deliberately contains only these three paths. Credentials,
+history, sessions, caches and skills stay unlinked and out of git.
+
+Edit any rule file directly — the symlinks mean changes take effect in the
+next session with no re-stow. Adding a *new* rule file needs a matching
+`@~/.claude/rules/<name>.md` line in `CLAUDE.md`.
+
+To remove: `stow -D claude` from this directory.
