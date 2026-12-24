@@ -11,6 +11,7 @@ vim.lsp.enable('yaml-language-server')
 vim.lsp.enable('copilot-language-server')
 vim.lsp.enable('ts_ls')
 vim.lsp.enable('kotlin_lsp')
+-- rust-analyzer is started by rustaceanvim so it can load DAP configurations.
 
 -- vim.lsp.enable('kube-linter')
 -- vim.lsp.enable('rust-analyzer')

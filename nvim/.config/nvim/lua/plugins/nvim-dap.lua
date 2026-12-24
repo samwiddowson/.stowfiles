@@ -83,15 +83,14 @@ return {
         })
 
         local dapView = false;
+        require("dap-view").setup({
+            auto_toggle = true,
+            virtual_text = { enabled = true },
+        })
+
         vim.keymap.set("n", "<leader>dv", function()
-            if (dapView) then
-                vim.cmd("DapViewClose")
-                dapView = false
-            else
-                vim.cmd("DapViewOpen")
-                dapView = true
-            end
-        end, { desc = "DAP: Open DAP View" })
+            vim.cmd("DapViewToggle")
+        end, { desc = "DAP: Toggle DAP view" })
 
         vim.keymap.set("n", "<leader>dd", function()
             dap.toggle_breakpoint()
@@ -111,7 +110,13 @@ return {
 
         vim.keymap.set("n", "<F8>", function()
             dap.step_out()
+        vim.keymap.set("n", "<leader><leader>u", function()
+            dap.restart_frame()
         end, { desc = "DAP: Restart frame" })
+
+        vim.keymap.set("n", "<leader>dq", function()
+            dap.terminate()
+        end, { desc = "DAP: Terminate session" })
 
         vim.keymap.set("n", "<F5>", function()
             dap.continue()
