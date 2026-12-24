@@ -31,5 +31,17 @@ return {
             {
                 desc = 'Rustaceanvim - Runnables'
             })
+        vim.keymap.set('n', '<leader>Rd', function()
+                vim.cmd.RustLsp('debug')
+            end,
+            {
+                desc = 'Rustaceanvim - Debug target at cursor'
+            })
+        vim.keymap.set('n', '<leader>RD', function()
+                vim.cmd.RustLsp('debuggables')
+            end,
+            {
+                desc = 'Rustaceanvim - Pick a debug target'
+            })
     end
 }

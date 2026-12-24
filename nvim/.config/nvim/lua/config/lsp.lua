@@ -3,7 +3,7 @@ vim.lsp.enable("json-lsp")
 vim.lsp.enable('cssls')
 vim.lsp.enable('hyprls')
 vim.lsp.enable('taplo')
-vim.lsp.enable('rust_analyzer')
+-- rust-analyzer is started by rustaceanvim so it can load DAP configurations.
 
 -- vim.lsp.config('css-lsp')
 
