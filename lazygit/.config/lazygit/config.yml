@@ -1,0 +1,38 @@
+# Colours follow the constellation palette used by tmux
+# (tmux/.config/tmux/tmux-constellation.conf) and Hyprland
+# (hypr/.config/hypr/colors/constellation.conf).
+gui:
+  colorScheme: dark
+  theme:
+    # Focused pane: same gold as the active tmux border
+    activeBorderColor:
+      - "#f3bc70"
+      - bold
+    # Unfocused panes: same slate as inactive tmux borders
+    inactiveBorderColor:
+      - "#424c5e"
+    searchingActiveBorderColor:
+      - "#6fa3a3"
+      - bold
+    # Bottom-line key hints: muted cool accent from the tmux time segment
+    optionsTextColor:
+      - "#76859b"
+    selectedLineFgColor:
+      - bold
+    # Selected row: same fill as the active tmux window
+    selectedLineBgColor:
+      - "#2e344d"
+    inactiveViewSelectedLineBgColor:
+      - "#151726"
+    cherryPickedCommitFgColor:
+      - "#0d0e1f"
+    cherryPickedCommitBgColor:
+      - "#6fa3a3"
+    markedBaseCommitFgColor:
+      - "#0d0e1f"
+    markedBaseCommitBgColor:
+      - "#f3bc70"
+    unstagedChangesColor:
+      - "#c05a6b"
+    defaultFgColor:
+      - "#f3bc70"
