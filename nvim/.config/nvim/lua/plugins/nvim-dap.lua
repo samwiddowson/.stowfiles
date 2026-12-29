@@ -82,7 +82,6 @@ return {
             },
         })
 
-        local dapView = false;
         require("dap-view").setup({
             auto_toggle = true,
             virtual_text = { enabled = true },
@@ -108,8 +107,6 @@ return {
             dap.step_out()
         end, { desc = "DAP: Step out" })
 
-        vim.keymap.set("n", "<F8>", function()
-            dap.step_out()
         vim.keymap.set("n", "<leader><leader>u", function()
             dap.restart_frame()
         end, { desc = "DAP: Restart frame" })
